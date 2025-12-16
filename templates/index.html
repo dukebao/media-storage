@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media Storage</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+
+    
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="header">
+        <div>
+          <h1>Media Storage</h1>
+          <p class="muted">Upload photos/videos from iPhone + Android to your Windows PC.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <form action="/upload" method="post" enctype="multipart/form-data">
+          <label class="label">Select files</label>
+          <input class="file" type="file" name="files" multiple accept="image/*,video/*" />
+          <div class="row">
+            <input class="note" type="text" name="note" placeholder="Optional note (not used yet)" />
+            <button class="btn" type="submit">Upload</button>
+          </div>
+          <p class="muted small">Tip: On iPhone/Android, open this page in your browser and choose from Photos.</p>
+        </form>
+      </section>
+
+      <section class="grid">
+        {% for it in items %}
+          <a class="tile" href="/m/{{ it.id }}" target="_blank" rel="noopener">
+            {% if it.is_image %}
+              <img src="/t/{{ it.id }}" alt="{{ it.original_name }}" onerror="this.style.display='none'; this.parentElement.classList.add('nofile');" />
+            {% elif it.is_video %}
+              <div class="placeholder">🎬</div>
+            {% else %}
+              <div class="placeholder">📄</div>
+            {% endif %}
+            <div class="meta">
+              <div class="name">{{ it.original_name }}</div>
+              <div class="sub">
+                {{ (it.size_bytes / 1024 / 1024) | round(1) }} MB
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  media-vault:
+    build: .
+    container_name: media-vault
+    ports:
+      - "8000:8000"
+    environment:
+      - MEDIA_ROOT=/data
+      # 3GB max per file (change if you want)
+      - MAX_BYTES=3221225472
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
